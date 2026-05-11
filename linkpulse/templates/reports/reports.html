@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body { font-family: Arial, sans-serif; color: #333; padding: 40px; }
+    h1 { color: #2563eb; }
+    h2 { color: #1e40af; border-bottom: 1px solid #ddd; padding-bottom: 8px; }
+    table { width: 100%; border-collapse: collapse; margin-bottom: 24px; }
+    th { background: #2563eb; color: white; padding: 8px 12px; text-align: left; }
+    td { padding: 8px 12px; border-bottom: 1px solid #eee; }
+    .badge-up { color: green; font-weight: bold; }
+    .badge-down { color: red; font-weight: bold; }
+    .summary { display: flex; gap: 24px; margin-bottom: 24px; }
+    .card { background: #f1f5f9; padding: 16px 24px; border-radius: 8px; }
+    .card h3 { margin: 0 0 4px; font-size: 13px; color: #64748b; }
+    .card p { margin: 0; font-size: 28px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>LinkPulse — Relatório {{ schedule.get_frequency_display }}</h1>
+  <p>Gerado em {{ generated_at|date:"d/m/Y H:i" }} para {{ user.email }}</p>
+
+  <div class="summary">
+    <div class="card"><h3>URLs monitoradas</h3><p>{{ total_urls }}</p></div>
+    <div class="card"><h3>Online</h3><p style="color:green">{{ urls_up }}</p></div>
+    <div class="card"><h3>Offline</h3><p style="color:red">{{ urls_down }}</p></div>
+    <div class="card"><h3>Links curtos</h3><p>{{ total_links }}</p></div>
+    <div class="card"><h3>Total de cliques</h3><p>{{ total_clicks }}</p></div>
+  </div>
+
+  <h2>Monitor de URLs</h2>
+  <table>
+    <tr><th>Nome</th><th>URL</th><th>Status</th><th>Último check</th></tr>
+    {% for url in monitored_urls %}
+    <tr>
+      <td>{{ url.name }}</td>
+      <td>{{ url.url }}</td>
+      <td class="badge-{{ url.status }}">{{ url.status|upper }}</td>
+      <td>{{ url.last_checked|date:"d/m/Y H:i" }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+
+  <h2>Links curtos</h2>
+  <table>
+    <tr><th>Código</th><th>URL original</th><th>Cliques</th><th>Criado em</th></tr>
+    {% for link in short_links %}
+    <tr>
+      <td>{{ link.code }}</td>
+      <td>{{ link.original_url }}</td>
+      <td>{{ link.total_clicks }}</td>
+      <td>{{ link.created_at|date:"d/m/Y" }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+</body>
+</html>
