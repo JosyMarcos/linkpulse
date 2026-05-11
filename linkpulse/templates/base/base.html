@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}LinkPulse{% endblock %}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 min-h-screen">
+  <nav class="bg-blue-600 text-white px-6 py-4 flex justify-between items-center">
+    <a href="/" class="font-bold text-xl">🔗 LinkPulse</a>
+    <div class="flex gap-4 items-center">
+      {% if user.is_authenticated %}
+        <span class="text-sm opacity-80">{{ user.email }}</span>
+        {% if user.is_pro %}
+          <span class="bg-yellow-400 text-yellow-900 text-xs px-2 py-1 rounded-full font-bold">PRO</span>
+        {% else %}
+          <span class="bg-white text-blue-600 text-xs px-2 py-1 rounded-full font-bold">FREE</span>
+        {% endif %}
+        <a href="{% url 'dashboard' %}" class="hover:underline">Dashboard</a>
+        <a href="{% url 'logout' %}" class="hover:underline">Sair</a>
+      {% else %}
+        <a href="{% url 'login' %}" class="hover:underline">Entrar</a>
+        <a href="{% url 'home' %}" class="bg-white text-blue-600 px-4 py-1 rounded font-medium">Cadastrar</a>
+      {% endif %}
+    </div>
+  </nav>
+  <main class="max-w-5xl mx-auto px-4 py-8">
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>
